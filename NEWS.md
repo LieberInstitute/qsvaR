@@ -1,3 +1,10 @@
+# qsvaR 1.19.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "no visible binding for global variable"
+`tx` in `select_transcripts()`, which uses that column name with `dplyr`.
+
 # qsvaR 1.19.2
 
 SIGNIFICANT USER-VISIBLE CHANGES
