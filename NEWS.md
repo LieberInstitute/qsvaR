@@ -1,7 +1,14 @@
-# qsvaR 1.18.1
+# qsvaR 1.18.2
 
 * This release version now has the same code as the development version
-1.19.2, with the changes listed below for versions 1.19.1 to 1.19.2.
+1.19.3, with the changes listed below for versions 1.19.1 to 1.19.3.
+
+# qsvaR 1.19.3
+
+BUG FIXES
+
+* Fixed the `R CMD check` NOTE about "no visible binding for global variable"
+`tx` in `select_transcripts()`, which uses that column name with `dplyr`.
 
 # qsvaR 1.19.2
 

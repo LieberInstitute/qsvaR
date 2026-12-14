@@ -30,6 +30,9 @@
 #' ## Select more transcripts if desired
 #' length(select_transcripts(top_n = 5000))
 select_transcripts <- function(top_n = 1000, cell_component = FALSE) {
+    ## For R CMD check
+    tx <- NULL
+
     if (top_n > 10000) {
         cli::cli_abort(c(
             "{.arg top_n} currently must not exceed 10,000.",
