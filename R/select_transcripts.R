@@ -31,7 +31,10 @@
 #' length(select_transcripts(top_n = 5000))
 select_transcripts <- function(top_n = 1000, cell_component = FALSE) {
     if (top_n > 10000) {
-        stop("'top_n' currently must not exceed 10,000", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg top_n} currently must not exceed 10,000.",
+            "x" = "You supplied {.arg top_n} = {.val {top_n}}."
+        ))
     }
 
     non_cell_tx = union(

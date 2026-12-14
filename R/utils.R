@@ -38,13 +38,47 @@ which_tx_names <- function(txnames, sig_tx) {
     ## Between releases 25 and 43, PAR genes and transcripts had the "_PAR_Y" suffix appended to their identifiers.
     ## Since release 44, these have their own IDs
     if (!all(grepl("^ENST\\d+", txnames))) {
-        stop("The transcript names must be ENSEMBL or Gencode IDs (ENST...)")
+        cli::cli_abort(
+            "The transcript names in {.arg txnames} must be ENSEMBL or GENCODE
+            IDs (ENST...)."
+        )
     }
     if (!all(grepl("^ENST\\d+", sig_tx))) {
-        stop("The signature transcript names must be ENSEMBL or Gencode IDs (ENST...)")
+        cli::cli_abort(
+            "The signature transcript names in {.arg sig_tx} must be ENSEMBL or
+            GENCODE IDs (ENST...)."
+        )
     }
     ## normalize the transcript names
     r_tx <- normalize_tx_names(txnames)
     s_tx <- normalize_tx_names(sig_tx)
     which(r_tx %in% s_tx)
+}
+
+
+## Check that 'rse_tx' is a RangedSummarizedExperiment object and that
+## 'assayname' is one of its assays, as needed by getDegTx(), getPCs(),
+## k_qsvs(), and qSVA(). 'call' is used to name the function the user called
+## in the error message.
+.check_rse_tx <- function(rse_tx, assayname, call = rlang::caller_env()) {
+    if (!is(rse_tx, "RangedSummarizedExperiment")) {
+        cli::cli_abort(
+            c(
+                "{.arg rse_tx} must be a {.cls RangedSummarizedExperiment}
+                object.",
+                "x" = "You supplied {.obj_type_friendly {rse_tx}}."
+            ),
+            call = call
+        )
+    }
+    if (!assayname %in% assayNames(rse_tx)) {
+        cli::cli_abort(
+            c(
+                "{.val {assayname}} is not in {.code assayNames(rse_tx)}.",
+                "i" = "Available assays: {.val {assayNames(rse_tx)}}."
+            ),
+            call = call
+        )
+    }
+    invisible(rse_tx)
 }

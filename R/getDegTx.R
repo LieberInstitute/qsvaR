@@ -26,37 +26,32 @@ getDegTx <- function(
         rse_tx, sig_transcripts = select_transcripts(), assayname = "tpm",
         verbose = TRUE
     ) {
-    # Validate rse_tx is a RangedSummarizedExperiment object
-    if (!is(rse_tx, "RangedSummarizedExperiment")) {
-        stop("'rse_tx' must be a RangedSummarizedExperiment object.", call. = FALSE)
-    }
-
-    # Check if assayname is in assayNames
-    if (!assayname %in% assayNames(rse_tx)) {
-        stop(sprintf("'%s' is not in assayNames(rse_tx).", assayname), call. = FALSE)
-    }
+    # Validate rse_tx is a RangedSummarizedExperiment object and check if
+    # assayname is in assayNames
+    .check_rse_tx(rse_tx, assayname)
 
     # Check for validity and matching of tx names and return the tx subset indexes in rse_tx
     wtx <- which_tx_names(rownames(rse_tx), sig_transcripts)
     if (length(wtx) == 0) {
-        stop(
-            "No transcripts in 'sig_transcripts' match those found in 'rse_tx'.",
-            call. = FALSE
+        cli::cli_abort(
+            "No transcripts in {.arg sig_transcripts} match those found in
+            {.arg rse_tx}."
         )
     }
 
     if (verbose) {
-        message(
-            sprintf(
-                "Using %s degradation-associated transcripts." , length(wtx)
-            )
-        )
+        cli::cli_inform(c(
+            "i" = "Using {length(wtx)} degradation-associated transcript{?s}."
+        ))
     }
     rse_tx <- rse_tx[wtx, , drop = FALSE]
 
     # Check if the row means is greater than 1
     if (mean(rowMeans(assays(rse_tx)[[assayname]])) < 1) {
-        warning("The transcripts selected are lowly expressed in your dataset. This can impact downstream analysis.")
+        cli::cli_warn(c(
+            "The transcripts selected are lowly expressed in your dataset.",
+            "i" = "This can impact downstream analysis."
+        ))
     }
     return(rse_tx)
 }

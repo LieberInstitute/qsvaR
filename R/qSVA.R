@@ -25,15 +25,9 @@
 qSVA <- function(
         rse_tx, sig_transcripts = select_transcripts(), mod, assayname
     ) {
-    # Validate rse_tx is a RangedSummarizedExperiment object
-    if (!is(rse_tx, "RangedSummarizedExperiment")) {
-        stop("'rse_tx' must be a RangedSummarizedExperiment object.", call. = FALSE)
-    }
-
-    # Check if assayname is in assayNames
-    if (!assayname %in% assayNames(rse_tx)) {
-        stop(sprintf("'%s' is not in assayNames(rse_tx).", assayname), call. = FALSE)
-    }
+    # Validate rse_tx is a RangedSummarizedExperiment object and check if
+    # assayname is in assayNames
+    .check_rse_tx(rse_tx, assayname)
 
     # Get the qSVs
     DegTx <-

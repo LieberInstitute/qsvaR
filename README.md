@@ -11,6 +11,7 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/qsvaR.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/qsvaR)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/qsvaR.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/qsvaR)
+[![R-universe checks](https://bioc.r-universe.dev/qsvaR/badges/checks)](https://bioc.r-universe.dev/qsvaR)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/qsvaR.svg)](http://bioconductor.org/packages/stats/bioc/qsvaR/)
 [![Bioc
@@ -25,6 +26,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/qsvaR.svg)](
 coverage](https://codecov.io/gh/LieberInstitute/qsvaR/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/qsvaR?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/qsvaR/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/qsvaR/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/qsvaR/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/qsvaR/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/qsvaR)](https://github.com/LieberInstitute/qsvaR/issues)
 [![GitHub

@@ -54,28 +54,37 @@ DEqual <- function(DE, deg_tstats = qsvaR::degradation_tstats, show.legend = TRU
     show.cor <- rlang::arg_match(show.cor)
     ## Check input
     if (!is.data.frame(DE)) {
-        stop("The input to DEqual is not a dataframe.", call. = FALSE)
+        cli::cli_abort(c(
+            "The input to {.fn DEqual} is not a {.cls data.frame}.",
+            "x" = "{.arg DE} is {.obj_type_friendly {DE}}."
+        ))
     }
     # Check if 't' is in the column names of DE
     if (!("t" %in% colnames(DE))) {
-        stop("'t' is not a column in 'DE'.", call. = FALSE)
+        cli::cli_abort("{.val t} is not a column in {.arg DE}.")
     }
     # Check if DE has non-null row names
     if (is.null(rownames(DE))) {
-        stop("Row names of 'DE' are NULL.", call. = FALSE)
+        cli::cli_abort("Row names of {.arg DE} are {.code NULL}.")
     }
     if (!missing(deg_tstats)) {
         if (!is.data.frame(deg_tstats)) {
-            stop("The 'deg_tstats' parameter is not a dataframe.", call. = FALSE)
+            cli::cli_abort(c(
+                "The {.arg deg_tstats} parameter is not a {.cls data.frame}.",
+                "x" = "{.arg deg_tstats} is {.obj_type_friendly {deg_tstats}}."
+            ))
         }
         if (!("t" %in% colnames(deg_tstats))) {
-            stop("'t' is not a column in 'deg_tstats'.", call. = FALSE)
+            cli::cli_abort("{.val t} is not a column in {.arg deg_tstats}.")
         }
         if (is.null(rownames(deg_tstats))) {
-            stop("Row names of 'deg_tstats' are NULL.", call. = FALSE)
+            cli::cli_abort("Row names of {.arg deg_tstats} are {.code NULL}.")
         }
         if (!all(grepl("^ENST\\d+", rownames(deg_tstats)))) {
-            stop("The row names of 'deg_tstats' must be ENSEMBL or Gencode IDs (ENST...)", call. = FALSE)
+            cli::cli_abort(
+                "The row names of {.arg deg_tstats} must be ENSEMBL or GENCODE
+                IDs (ENST...)."
+            )
         }
     }
 

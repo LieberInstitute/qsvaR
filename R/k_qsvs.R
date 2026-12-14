@@ -27,27 +27,29 @@
 #' set.seed(20230621)
 #' k_qsvs(rse_tx, mod, "tpm")
 k_qsvs <- function(rse_tx, mod, assayname) {
-    # Validate rse_tx is a RangedSummarizedExperiment object
-    if (!is(rse_tx, "RangedSummarizedExperiment")) {
-        stop("'rse_tx' must be a RangedSummarizedExperiment object.", call. = FALSE)
-    }
-
-    # Check if assayname is in assayNames
-    if (!assayname %in% assayNames(rse_tx)) {
-        stop(sprintf("'%s' is not in assayNames(rse_tx).", assayname), call. = FALSE)
-    }
+    # Validate rse_tx is a RangedSummarizedExperiment object and check if
+    # assayname is in assayNames
+    .check_rse_tx(rse_tx, assayname)
 
     # Check if mod is a matrix
     if (!is(mod, "matrix")) {
-        stop("'mod' must be a matrix.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg mod} must be a {.cls matrix}.",
+            "x" = "You supplied {.obj_type_friendly {mod}}."
+        ))
     }
 
     # Check if mod is full rank
     if (qr(mod)$rank != ncol(mod)) {
-        stop("The 'mod' matrix is not full rank.", call. = FALSE)
+        cli::cli_abort("The {.arg mod} matrix is not full rank.")
     }
     if (nrow(mod) != ncol(rse_tx)) {
-        stop("The number of rows in 'mod' does not match the number of input 'rse_tx' columns.", call. = FALSE)
+        cli::cli_abort(c(
+            "The number of rows in {.arg mod} does not match the number of
+            input {.arg rse_tx} columns.",
+            "x" = "{.arg mod} has {nrow(mod)} row{?s} and {.arg rse_tx} has
+            {ncol(rse_tx)} column{?s}."
+        ))
     }
 
     # Get expression data normalized by log2
@@ -58,13 +60,18 @@ k_qsvs <- function(rse_tx, mod, assayname) {
         num.sv(expr, mod),
         error = function(e) {
             if (grepl("only 0's may be mixed with negative subscripts", e$message)) {
-                warning("Could not run sva::num.sv(). Likely due to transcripts being not expressed in most samples.", call. = FALSE)
+                hint <- c("i" = "Likely due to transcripts being not expressed
+                    in most samples.")
             } else if (grepl("system is computationally singular", e$message)) {
-                warning("Could not run sva::num.sv(). Likely due to having highly correlated variables in your 'mod'.", call. = FALSE)
+                hint <- c("i" = "Likely due to having highly correlated
+                    variables in your {.arg mod}.")
             } else {
-                warning("Could not run sva::num.sv().", call. = FALSE)
+                hint <- NULL
             }
-            stop(e)
+            cli::cli_abort(
+                c("Could not run {.fn sva::num.sv}.", hint),
+                parent = e
+            )
         }
     )
     return(k)

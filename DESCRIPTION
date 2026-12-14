@@ -1,7 +1,7 @@
 Package: qsvaR
 Title: Generate Quality Surrogate Variable Analysis for Degradation Correction
-Version: 1.18.0
-Date: 2025-09-29
+Version: 1.18.1
+Date: 2026-12-12
 Authors@R: 
     c(
     person("Joshua", "Stolz", email = "jstolz80@gmail.com",
@@ -21,8 +21,9 @@ Description: The qsvaR package contains functions for removing the effect of
     degradation. The components can be used in differential expression analysis
     to remove the effects of degradation.
 License: Artistic-2.0
-URL: https://github.com/LieberInstitute/qsvaR
-BugReports: https://support.bioconductor.org/t/qsvaR
+URL: https://github.com/LieberInstitute/qsvaR,
+    https://research.libd.org/qsvaR/
+BugReports: https://support.bioconductor.org/tag/qsvaR
 biocViews: Software, WorkflowStep, Normalization, BiologicalQuestion,
     DifferentialExpression, Sequencing, Coverage
 Encoding: UTF-8
@@ -44,7 +45,8 @@ Imports:
     sva,
     stats,
     ggplot2,
-    rlang,
+    cli (>= 3.6.0),
+    rlang (>= 1.0.0),
     methods
 Depends: 
     R (>= 4.2),

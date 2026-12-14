@@ -17,12 +17,18 @@
 get_qsvs <- function(qsvPCs, k) {
     # Validate qsvPCs is a prcomp object
     if (!is(qsvPCs, "prcomp")) {
-        stop("'qsvPCs' must be a prcomp object.", call. = FALSE)
+        cli::cli_abort(c(
+            "{.arg qsvPCs} must be a {.cls prcomp} object.",
+            "x" = "You supplied {.obj_type_friendly {qsvPCs}}."
+        ))
     }
 
     # check that k isn't zero
     if (k <= 0 | k > ncol(qsvPCs$x)) {
-        stop(paste("k must between 1 and", ncol(qsvPCs$x)))
+        cli::cli_abort(c(
+            "{.arg k} must be between 1 and {ncol(qsvPCs$x)}.",
+            "x" = "You supplied {.arg k} = {.val {k}}."
+        ))
     }
 
     qSVs <- qsvPCs$x[, seq_len(k), drop = FALSE]

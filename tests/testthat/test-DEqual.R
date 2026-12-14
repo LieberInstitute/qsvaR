@@ -12,14 +12,14 @@ random_de <- data.frame(
 # Test if DEqual throws an error when input is not a dataframe
 test_that("DEqual throws an error for non-dataframe input", {
     # Test if DEqual throws an error when input is not a dataframe
-    expect_error(DEqual(rse_tx), "The input to DEqual is not a dataframe.")
+    expect_error(DEqual(rse_tx), "is not a <data.frame>")
 })
 
 # Test when 't' is not in the columns
 test_that("DE does not have column 't'", {
     DE_without_t <- random_de
     DE_without_t$t <- NULL
-    expect_error(DEqual(DE_without_t), "'t' is not a column in 'DE'.")
+    expect_error(DEqual(DE_without_t), "\"t\" is not a column in `DE`")
 })
 
 # Test that the output is a ggplot object

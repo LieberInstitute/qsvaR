@@ -1,3 +1,34 @@
+# qsvaR 1.18.1
+
+* This release version now has the same code as the development version
+1.19.2, with the changes listed below for versions 1.19.1 to 1.19.2.
+
+# qsvaR 1.19.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `qsvaR` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. When `sva::num.sv()`
+fails, `k_qsvs()` now gives a single error that includes the likely cause
+and the original error, instead of a warning followed by the original error.
+
+# qsvaR 1.19.1
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `qsvaR`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/qsvaR> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires. `BugReports`
+and the links to the Bioconductor support site now use the
+`https://support.bioconductor.org/tag/qsvaR` format.
+
 # qsvaR 1.13.2
 
 # qsvaR 1.7.0
