@@ -30,7 +30,7 @@ knitr::opts_chunk$set(
 [![r-universe](https://github.com/LieberInstitute/qsvaR/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/qsvaR/actions/workflows/r-universe.yml)
 [![GitHub issues](https://img.shields.io/github/issues/LieberInstitute/qsvaR)](https://github.com/LieberInstitute/qsvaR/issues)
 [![GitHub pulls](https://img.shields.io/github/issues-pr/LieberInstitute/qsvaR)](https://github.com/LieberInstitute/qsvaR/pulls)
-[![DOI](https://zenodo.org/badge/421556636.svg)](https://zenodo.org/badge/latestdoi/421556636)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6380047.svg)](https://doi.org/10.5281/zenodo.6380047)
 <!-- badges: end -->
 
 Differential expressions analysis requires the ability to normalize complex datasets. In the case of postmortem brain tissue we are tasked with removing the effects of bench degradation. The `qsvaR` package combines an established method for removing the effects of degradation from RNA-seq data with easy to use functions. It is the second iteration of the qSVA framework ([Jaffe et al, PNAS, 2017](https://doi.org/10.1073/pnas.1617384114)).
