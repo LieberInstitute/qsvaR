@@ -31,7 +31,7 @@ status](https://github.com/LieberInstitute/qsvaR/actions/workflows/check-bioc.ym
 issues](https://img.shields.io/github/issues/LieberInstitute/qsvaR)](https://github.com/LieberInstitute/qsvaR/issues)
 [![GitHub
 pulls](https://img.shields.io/github/issues-pr/LieberInstitute/qsvaR)](https://github.com/LieberInstitute/qsvaR/pulls)
-[![DOI](https://zenodo.org/badge/421556636.svg)](https://zenodo.org/badge/latestdoi/421556636)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6380047.svg)](https://doi.org/10.5281/zenodo.6380047)
 <!-- badges: end -->
 
 Differential expressions analysis requires the ability to normalize
