@@ -321,3 +321,9 @@ with the degradation experiment. This high correlation shows we still
 have a large amount of signal from degradation in our data potentially
 confounding our case-control (SCZD vs neurotypical controls)
 differential expression results.
+
+## Code of Conduct
+
+Please note that the `qsvaR` project is released with a [Contributor
+Code of Conduct](https://bioconductor.org/about/code-of-conduct/). By
+contributing to this project, you agree to abide by its terms.

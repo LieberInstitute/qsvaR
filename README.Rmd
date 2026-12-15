@@ -202,4 +202,6 @@ DEqual(topTable(eBayes(lmFit(txExprs, mod)), coef = 2, p.value = 1, number = nro
 
 In these two DEqual plots we can see that the first is much better. With a correlation of -0.014 we can effectively conclude that we have removed the effects of degradation from the data. In the second plot after modeling for several common variables we still have a correlation of 0.5 with the degradation experiment. This high correlation shows we still have a large amount of signal from degradation in our data potentially confounding our case-control (SCZD vs neurotypical controls) differential expression results.
 
+## Code of Conduct
 
+Please note that the `qsvaR` project is released with a [Contributor Code of Conduct](https://bioconductor.org/about/code-of-conduct/). By contributing to this project, you agree to abide by its terms.
